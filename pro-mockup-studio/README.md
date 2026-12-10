@@ -1,57 +1,33 @@
 # PRO MOCKUP STUDIO — OFFLINE EDITION
 
-**Version 0.1.0 · Photoshop JSX starter · Offline by design**
+**Version 0.2.0 · Photoshop JSX / ExtendScript · offline**
 
-A practical, source-protecting Photoshop JSX starter for preparing an editable product-mockup document. This is intentionally not described as a completed physically based material or automatic wrapping engine. A flat product photo does not contain recoverable 3D geometry, surface masks, depth, or UVs.
+A source-protecting Photoshop preparation script. It preserves the required order **SELECT MATERIAL → SELECT LABEL DESIGN → RUN MOCKUP** and builds a layered PSD on a duplicate of the open product document.
 
-## What the included script actually does
+## Implemented in 0.2.0
 
-- Presents the required sequence: **Select Material → Select Label Design → Run Mockup**.
-- Offers the requested material category/finish choices and eight lighting preset names.
-- Checks for an open document, supported document modes, supported artwork extensions, and a valid output folder.
-- Duplicates the product document and does its work only in the duplicate. The source document stays open and untouched.
-- Builds named, editable Photoshop groups and retains the duplicated product layers.
-- Opens PNG/JPEG/TIFF/PSD artwork and duplicates its top-level layers into `LABEL - WRAP` where Photoshop allows.
-- Creates soft, editable pixel overlay layers for a main light, fill light and shadow. Their opacity is adjustable in the run dialog. These are generic 2D overlays, not measured physical lights.
-- Saves a layered PSD and optionally a flattened PNG. JPEG can be saved using Photoshop's Save a Copy/Export UI.
-- Leaves the label available for manual Photoshop transform, perspective, warp, masks, and displacement-map work.
+- Material category/finish selector, with finish choices refreshed when category changes.
+- Artwork file selection for PNG, JPG/JPEG, TIFF and PSD.
+- Run dialog with eight distinct soft-overlay recipes and independent intensity controls for main/fill/rim/highlights/shadows/reflection/background.
+- Creates editable, named soft 2D overlay layers and organizes the product, material work areas, lighting, and label groups.
+- Duplicates artwork layers into the output document; closes the artwork source without saving.
+- Writes a layered PSD and optional PNG/JPEG export copies. The master PSD is never flattened. Existing PSD overwrite requires confirmation.
+- Errors are reported; source document is not saved or modified by the script.
 
-## Known limits — important
+## Important limits
 
-This version does **not** automatically detect a product silhouette or surface, create real material textures, apply native adjustment layers, generate physically accurate glass/refraction/reflections, implement cylindrical UV wrapping, create an automatic displacement map, offer non-modal panel controls, or integrate Blender. The adjustment/material groups and label effect layers are clearly named work areas, not falsely represented as applied effects. Imported multi-layer PSD structure should be checked after import; Photoshop may alter cross-document group/layer behavior. Output needs visual QA.
+This is not a full commercial physically based renderer. Material choices organize named editable work areas; the script does not synthesize physical material response, true glass refraction, recover reflections, detect product masks, or infer geometry. Lighting recipes create generic feathered 2D overlay layers; they are editable but not photometric lights. The adjustments group is a work area; this release does not create native Exposure/Curves/Levels/Color Balance/Vibrance adjustments. Label placement, perspective, warp, displacement and clipping masks require manual Photoshop work. Native adjustment generation and local Blender integration are not implemented.
 
-For geometry-accurate results, use a locally installed 3D tool such as Blender with a suitable UV-mapped model/material and render locally, then bring the render/maps into Photoshop. Blender is not required for this JSX's basic workflow.
+Do not interpret the preset names or material selection as automatic accurate rendering. Use supported local textures/masks with appropriate licensing, and a UV-mapped local 3D model/render when geometry accuracy is required.
 
-## Install / run
+## Install and run
 
-1. Download the repository or copy `ProMockupStudio.jsx` from this folder.
-2. In Photoshop, open a product document. Save it first if you need a saved source file; the script itself works on a duplicate.
-3. Run **File → Scripts → Browse…**, select `ProMockupStudio.jsx`, then follow its three dialogs in order.
-4. Choose an existing output folder. The script writes a layered PSD and optionally a PNG.
-5. In the generated PSD, select label artwork and use Photoshop Free Transform/Warp plus masks to position it. Inspect the material, lighting, and edges; make only evidence-based changes.
+1. Download this repository or copy `ProMockupStudio.jsx` from this folder.
+2. Open the product document in Photoshop and run **File → Scripts → Browse…**.
+3. Select material and finish, select artwork, then configure the run and choose an existing output folder.
+4. Review the generated layered PSD. Use Photoshop transform/warp and masks to position the label manually.
+5. Run `python tools/package.py` from this folder to create `dist/ProMockupStudio-0.2.0.zip` locally.
 
-The script is ES3-style ExtendScript and uses Photoshop DOM operations. It has not been runtime-tested in Photoshop 2025 or 2026 on either OS. Run only on a copy during initial validation. See `docs/TESTING.md` and `docs/COMPATIBILITY.md`.
+## Compatibility / testing status
 
-## Repository contents
-
-- `ProMockupStudio.jsx` — implementation.
-- `assets/README.md` — offline asset structure and licensing guidance.
-- `docs/COMPATIBILITY.md` — compatibility status and constraints.
-- `docs/TESTING.md` — manual matrix/checklist.
-- `docs/TEMPLATE_SPEC.md` — PSD organization specification.
-- `docs/ERROR_HANDLING.md` — errors and recovery behavior.
-- `tools/package.py` — standard-library ZIP creator.
-
-## Create ZIP package
-
-With Python 3 installed, run from this project directory:
-
-```bash
-python tools/package.py
-```
-
-This produces `dist/ProMockupStudio-0.1.0.zip`. ZIP is generated locally and is not committed as a binary file.
-
-## Version / status
-
-Version `0.1.0` is an initial functional starter, not the full feature set in the aspirational specification. No runtime tests have been performed in this repository environment. Do not market or rely on it as a tested commercial production renderer.
+Target intent: Windows 10/11 and macOS with Photoshop 2025/2026. **Not runtime-tested in this environment.** See `docs/COMPATIBILITY.md` and `docs/TESTING.md`; do not claim certified compatibility until all target combinations have been exercised.

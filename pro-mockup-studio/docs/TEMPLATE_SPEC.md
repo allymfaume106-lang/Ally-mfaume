@@ -1,25 +1,30 @@
-# Sample PSD template specification
-
-The script generates a PSD structure based on the source document and inserts the following top-level group. Exact stacking order should be inspected in Photoshop after each supported version test.
+# PSD structure specification — 0.2.0
 
 ```text
-PRO MOCKUP STUDIO — 0.1.0
+PRO MOCKUP STUDIO — 0.2.0
 ├── BACKGROUND — original background retained in PRODUCT ORIGINAL
 ├── LABEL - WRAP
-│   ├── LABEL ADJUSTMENTS — add native adjustment layers
-│   ├── LABEL TEXTURE — use a suitable local texture
-│   ├── LABEL HIGHLIGHTS — optional manual effect
-│   ├── LABEL SHADOW — optional manual effect
-│   └── imported artwork layer(s)
-├── MATERIAL EFFECTS — <selected finish>
-│   └── Material note — add appropriate local texture/mask; no geometry inferred
-├── LIGHTING — editable soft overlays
-│   ├── Shadow Overlay
+│   ├── LABEL ADJUSTMENTS — add native adjustments manually
+│   ├── LABEL TEXTURE — optional licensed local texture
+│   ├── LABEL HIGHLIGHTS — manual mask/effect
+│   ├── LABEL SHADOW — manual mask/effect
+│   └── LABEL ARTWORK
+│       └── duplicated source artwork layers (remain editable where Photoshop supports)
+├── MATERIAL EFFECTS — <category> / <finish>
+│   ├── Material Shadows — use product-specific mask
+│   ├── Reflections — preserve/paint from source evidence
+│   └── Surface Texture — add licensed local texture and mask manually
+├── LIGHTING — editable 2D overlays
+│   ├── Main Light
 │   ├── Fill Light
-│   └── Main Light — <selected preset>
-├── PRODUCT ADJUSTMENTS — add native adjustments as needed
+│   ├── Rim Light
+│   ├── Highlights
+│   ├── Shadows
+│   ├── Reflection Overlay
+│   └── optional Background Brightness Overlay
+├── PRODUCT ADJUSTMENTS — work area; no native adjustments generated
 └── PRODUCT ORIGINAL
-    └── original source layers copied into output document
+    └── copied source document layers
 ```
 
-The duplicated source document is retained intact inside `PRODUCT ORIGINAL`; no source layer is flattened. Imported label source files are not changed. The PSD is an editable preparation document, not a finished automatically wrapped mockup. Empty/effect work areas are explicitly named as optional/manual rather than claimed as generated effects.
+Order and blend appearance must be visually checked in target Photoshop builds. The master PSD remains layered; flattened exports are produced from temporary duplicate documents.

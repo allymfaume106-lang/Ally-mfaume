@@ -1,12 +1,10 @@
-# Error handling and recovery
+# Error handling and recovery — 0.2.0
 
-- **No active document:** report the requirement and stop.
-- **Unsupported document mode:** report and stop before duplicating; source remains untouched.
-- **Unsupported/missing artwork:** show a message and return to the workflow; no source mutation.
-- **Artwork import failure:** alert with exception detail. The source document is not saved or changed.
-- **Output directory canceled/missing:** stop before generation.
-- **Generation/save failure:** report message and ExtendScript line when available. The source is not modified; a partially generated duplicate may remain open for recovery and can be discarded manually.
-- **PNG export:** happens only after the layered PSD has saved. PNG is made from a temporary duplicate and closed without saving. If export fails, the PSD remains available.
-- **User cancellation:** dialog cancellation exits without modifying the source document.
+- Requires an open document and supported RGB/CMYK-like layer-capable mode; Bitmap, Indexed Color and Multichannel are rejected before duplication.
+- Unsupported/missing artwork or canceled selection stops before output generation.
+- Artwork source is closed without saving in a `finally` path after import.
+- Output directory must exist. PSD overwrite prompts before replacement. PSD/PNG/JPEG outputs are checked for existence and non-zero length.
+- Generation exceptions display the error and line when available. The original source is not saved or edited; any incomplete output duplicate should be reviewed and manually closed.
+- Flattened PNG/JPEG export operates on a temporary duplicate which is closed without saving; the PSD is never flattened.
 
-The script deliberately does not auto-close a partially generated working copy after an exception, to avoid discarding recoverable work. Review the error and close the duplicate manually if it is unusable. Always validate output files before delivery. Filesystem permissions, disk space, Photoshop memory, and unsupported layer constructs can still cause failures.
+Filesystem writeability is ultimately confirmed by the save operation, not by folder selection. Photoshop/OS errors, unsupported layer types, import ordering, color mode conversion, disk space and very large files remain possible failure points. Inspect all generated output before use.

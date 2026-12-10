@@ -1,25 +1,18 @@
-# Compatibility notes
+# Compatibility report — 0.2.0
 
-## Intended target
+## Status summary
 
-- Windows 10/11 and macOS.
-- Photoshop 2025 and Photoshop 2026.
-- ExtendScript JSX run through **File → Scripts → Browse…**.
+- **Implemented in source:** ordered three-step ScriptUI dialogs; material/finish list; artwork selection; editable soft 2D lighting overlays with preset-dependent position/color and independent intensity settings; source-document duplication; named PSD groups; PSD/PNG/JPEG save paths.
+- **Runtime tested:** none. This environment does not provide Photoshop.
+- **Requires manual intervention:** label fit/transform/warp; product masks; clipping; surface-specific highlight/shadow preservation; local texture application; native adjustment layer creation.
+- **Requires geometry/additional assets:** physically accurate glass/refraction, automatic cylindrical/irregular wrapping, product segmentation, UV displacement, photometric/reflection rendering. Use locally available product geometry, masks, licensed textures, or a local 3D renderer.
+- **Not implemented:** native adjustment controls, reset/default adjustment operations, persistent dockable panel, automatic geometry inference, Blender bridge, progress bar, and true physically based material engine.
 
-## Verification status
+## Target matrix
 
-**Not runtime-tested in this development environment.** Compatibility with either named Photoshop version or operating system is not certified. Before production use, execute the entire checklist in `TESTING.md` on each target installation.
+| OS | Photoshop 2025 | Photoshop 2026 |
+|---|---|---|
+| Windows 10/11 | Not tested | Not tested |
+| macOS | Not tested | Not tested |
 
-The script uses long-standing Photoshop DOM concepts: `app.documents`, `Document.duplicate`, `LayerSet`, `ArtLayer`, `Layer.move/duplicate`, `Document.selection`, `File.openDialog`, `Folder.selectDialog`, `saveAs`, and PNG/PSD save option objects. Availability and exact behavior must still be verified in the target release. It uses no network, CEP, UXP, external library, or ExtendScript JSON dependency.
-
-## Known constraints
-
-- Modal ScriptUI dialogs are used, not a persistent dockable panel.
-- The script assumes a conventional RGB/CMYK layered document. Bitmap, Indexed Color, and Multichannel modes are rejected. Validate Lab, 16/32-bit, artboards, very large files, locked backgrounds, and unusual layer types separately.
-- The main-light geometry and shadow are generic soft ellipses; no product segmentation, photometric calculation, reflection extraction, or true ray-traced light is performed.
-- Material names organize the output only. No material is physically synthesized.
-- Automatic label mapping/wrapping is not possible for arbitrary flat photographs. Use Photoshop's manual transform/warp and masks, or a suitable local UV model/renderer.
-- Import of layered PSDs across documents must be checked for order, visibility, color profile, and group preservation in each target version.
-- The ExtendScript host may have version-specific security prompts or file-access restrictions.
-
-The project must not claim 100% compatibility until the test matrix is completed and recorded with exact Photoshop build, OS build, color mode, and results.
+The script uses ES3-style ExtendScript and Photoshop DOM APIs, but exact support/behavior must be verified on each build. Modal ScriptUI is used. Validate RGB/CMYK documents, color depth, large dimensions, layer types, import ordering, and filesystem permissions during testing. No 100% compatibility claim is made.

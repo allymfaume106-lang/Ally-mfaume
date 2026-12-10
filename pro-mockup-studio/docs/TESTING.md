@@ -1,43 +1,30 @@
-# Test plan and checklist
+# Test checklist — 0.2.0
 
-Status at delivery: **all cases untested**. Record date, OS build, exact Photoshop version/build, document mode/bit depth, outcome, and reproducible notes for every run. Use disposable copies.
+**Current status: not runtime-tested.** Use disposable product and artwork files. Record exact OS and Photoshop build, color mode/bit depth, date, and result.
 
-## Platform matrix
+## Required platform matrix
 
-| Operating system | Photoshop 2025 | Photoshop 2026 |
+| OS | Photoshop 2025 | Photoshop 2026 |
 |---|---|---|
-| Windows 10/11 | Not tested | Not tested |
-| macOS | Not tested | Not tested |
+| Windows 10/11 | Pending | Pending |
+| macOS | Pending | Pending |
 
-## Product / artwork matrix
+## Cases
 
-Run each product category with a small RGB 8-bit PSD and a saved source copy:
+Run with glass bottles, plastic bottles, cardboard boxes, cosmetic jars, cups/mugs and packaging. Try RGB/CMYK; PNG/JPG/TIFF/single-layer PSD/multi-layer PSD; transparent and opaque art.
 
-- Glass bottles
-- Plastic bottles
-- Cardboard boxes
-- Cosmetic jars
-- Cups and mugs
-- Product packaging
+- [ ] No active document: actionable error, no mutation.
+- [ ] Each material category refreshes matching finish choices.
+- [ ] Cancel at each stage leaves source unmodified.
+- [ ] Missing/unsupported artwork is rejected.
+- [ ] Presets create visibly distinct overlay placement/recipe; each opacity slider changes its layer.
+- [ ] Source layer count, dimensions, resolution and pixel content remain unchanged.
+- [ ] Product layers are in `PRODUCT ORIGINAL`; all required groups have expected names.
+- [ ] Artwork import keeps layer content/order/visibility and source file unchanged.
+- [ ] PSD saves/reopens with layers; overwrite confirmation works.
+- [ ] Optional PNG/JPEG dimensions/composite match PSD; JPEG quality levels are verified.
+- [ ] Save failures, disk-full and inaccessible output folder report failure without claiming success.
+- [ ] Check transparency option behavior manually; current script does not expose a background-visibility toggle.
+- [ ] Check overlays for clipping/selection residue and visual artifacts at very small and large dimensions.
 
-Artwork: transparent PNG, JPG, TIFF, single-layer PSD, multi-layer PSD. Include missing file, unsupported extension, corrupted file, and very large artwork cases.
-
-## Functional checklist
-
-- [ ] No-open-document message; no crash or document mutation.
-- [ ] Material category change repopulates finish list; chosen finish is reflected in output layer naming.
-- [ ] File picker accepts PNG/JPG/JPEG/TIF/TIFF/PSD and rejects unsupported extensions.
-- [ ] Workflow order remains material → label → run.
-- [ ] Source document remains open and has unchanged layer count, visibility, and pixel content.
-- [ ] Duplicate preserves dimensions, resolution, color profile, and source layers.
-- [ ] Layer hierarchy/names and artwork order/visibility are correct.
-- [ ] Main/fill/shadow overlays render, remain editable, and opacity controls behave as expected.
-- [ ] Manual label transform/warp/mask integration works for each product type; document where automatic mapping is unavailable.
-- [ ] PSD reopens with layers intact.
-- [ ] Optional PNG dimensions and appearance match the generated PSD composite.
-- [ ] JPEG export through Photoshop UI works and quality is checked.
-- [ ] Missing/unwritable output folder and save failures display actionable errors; recoverable working duplicate remains available.
-- [ ] Cancel at each dialog does not alter source or leave unwanted documents open.
-- [ ] Re-run behavior and duplicate names are safe.
-
-Do not mark material realism, automatic wrapping, non-destructive adjustment generation, Blender integration, or physically accurate lighting as passing: those features are not implemented in 0.1.0.
+Do not mark physical material realism, adjustment layers, automatic wrapping, displacement maps, or Blender support as passing; these are not implemented in this version.
